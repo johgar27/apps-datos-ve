@@ -284,7 +284,7 @@ def actualizar_loterias():
                 _scrape_triple_page(lottery_id, slug, name, suffix, headers)
             )
 
-    cutoff_iso = (NOW_VET - timedelta(days=90)).strftime("%Y-%m-%d")
+    cutoff_iso = (NOW_VET - timedelta(days=120)).strftime("%Y-%m-%d")
     by_id = {}
     for item in existing_results:
         if isinstance(item, dict) and item.get("drawId") and str(item.get("date", "")) >= cutoff_iso:
